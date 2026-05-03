@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>Список дел</h1>
+
+      <form id="todo-form" class="todo-form" autocomplete="off">
+        <label for="task-input" class="visually-hidden">Новая задача</label>
+        <input
+          id="task-input"
+          type="text"
+          maxlength="100"
+          placeholder="Введите задачу (до 100 символов)"
+          required
+        />
+
+        <label for="priority-select" class="visually-hidden">Приоритет</label>
+        <select id="priority-select" aria-label="Выбор приоритета задачи">
+          <option value="medium" selected>Средний приоритет</option>
+          <option value="high">Высокий приоритет</option>
+          <option value="low">Низкий приоритет</option>
+        </select>
+
+        <button type="submit">Добавить</button>
+      </form>
+
+      <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+
+      <section class="controls" aria-label="Управление списком">
+        <div class="filters" role="group" aria-label="Фильтр задач">
+          <button type="button" data-filter="all" class="is-active">Все</button>
+          <button type="button" data-filter="active">Активные</button>
+          <button type="button" data-filter="completed">Выполненные</button>
+        </div>
+
+        <label class="sort-control" for="sort-select">
+          Сортировка:
+          <select id="sort-select">
+            <option value="created-desc" selected>Сначала новые</option>
+            <option value="created-asc">Сначала старые</option>
+            <option value="alpha-asc">По алфавиту (А-Я)</option>
+            <option value="alpha-desc">По алфавиту (Я-А)</option>
+          </select>
+        </label>
+      </section>
+
+      <ul id="task-list" class="task-list" aria-label="Список задач"></ul>
+
+      <footer class="footer">
+        <span id="remaining-count">Осталось задач: 0</span>
+        <button id="clear-completed" type="button">Очистить выполненные</button>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
